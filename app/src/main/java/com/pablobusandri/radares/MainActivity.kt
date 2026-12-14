@@ -3,7 +3,6 @@ package com.pablobusandri.radares
 import android.Manifest
 import android.app.Activity
 import android.content.Context
-import android.content.pm.PackageManager
 import android.media.AudioManager
 import android.media.ToneGenerator
 import android.os.Build
@@ -31,7 +30,6 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         tts = TextToSpeech(this, this)
 
-        // Pedir permisos nativos de ubicación y Bluetooth al abrir
         val permisos = mutableListOf(
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
@@ -47,7 +45,6 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         webView.settings.setGeolocationEnabled(true)
         webView.settings.mediaPlaybackRequiresUserGesture = false
 
-        // Conectamos el puente nativo hacia JavaScript
         webView.addJavascriptInterface(AudioBridge(), "AndroidNativo")
 
         webView.webViewClient = WebViewClient()
@@ -60,8 +57,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             }
         }
 
-        // Carga tu misma web de GitHub Pages
-        webView.loadUrl("https://github.io/pablobusandri/radares-nativo")
+        webView.loadUrl("https://github.io")
         setContentView(webView)
     }
 
@@ -80,7 +76,6 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
 
-    // Abre canal de llamada HFP para cortar la radio FM del auto
     private fun abrirCanalLlamada() {
         try {
             audioManager.mode = AudioManager.MODE_IN_COMMUNICATION
@@ -93,7 +88,6 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
     }
 
-    // Cuelga el canal y devuelve la radio FM del auto
     private fun cerrarCanalLlamada() {
         Handler(Looper.getMainLooper()).postDelayed({
             try {
@@ -113,7 +107,6 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         fun alertarRadar(mensaje: String) {
             runOnUiThread {
                 abrirCanalLlamada()
-                // Esperamos 900ms para que el estéreo del auto corte la FM y abra el parlante
                 Handler(Looper.getMainLooper()).postDelayed({
                     try {
                         val toneGen = ToneGenerator(AudioManager.STREAM_VOICE_CALL, 100)
