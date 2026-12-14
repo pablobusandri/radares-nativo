@@ -57,7 +57,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             }
         }
 
-        webView.loadUrl("https://github.io")
+        val urlApp = "https://" + "pablobusandri.github.io" + "/copiloto-radares/"
+        webView.loadUrl(urlApp)
         setContentView(webView)
     }
 
