@@ -61,7 +61,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         }
 
         // Carga tu misma web de GitHub Pages
-        webView.loadUrl("https://github.io")
+        webView.loadUrl("https://github.io/pablobusandri/radares-nativo")
         setContentView(webView)
     }
 
